@@ -1,0 +1,12 @@
+{
+  "name": "Medixus Node.js / TypeScript CI",
+  "description": "Install, typecheck, lint, and test Node.js or TypeScript projects.",
+  "iconName": "octicon check-circle",
+  "categories": [
+    "JavaScript",
+    "TypeScript"
+  ],
+  "filePatterns": [
+    "package.json$"
+  ]
+}

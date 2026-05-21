@@ -1,0 +1,34 @@
+name: Documentation
+description: Report a docs issue or request documentation improvements.
+title: "docs: "
+labels: ["documentation", "needs-triage"]
+body:
+  - type: textarea
+    id: page
+    attributes:
+      label: Page or section
+      description: Link or describe the page/section.
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What should be improved?
+      description: Is something incorrect, confusing, missing, outdated, or risky?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested change
+    validations:
+      required: false
+  - type: checkboxes
+    id: healthcare-note
+    attributes:
+      label: Healthcare / sensitive information check
+      options:
+        - label: This request does not include patient data, medical information, secrets, or credentials.
+          required: true
+        - label: If this touches medical, AI, legal, or advertising claims, I understand additional review may be needed.
+          required: false

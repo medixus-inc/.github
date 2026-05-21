@@ -1,0 +1,75 @@
+name: Feature request
+description: Suggest an improvement or new feature.
+title: "feat: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a feature. For healthcare-related features, please describe the user flow, safety considerations, and affected roles.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem are you trying to solve?
+      placeholder: Describe the pain point, workflow gap, or user need.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: dropdown
+    id: user
+    attributes:
+      label: Primary user
+      options:
+        - Patient
+        - Doctor
+        - Nurse / medical staff
+        - Reception / back office
+        - Admin / maintainer
+        - Partner / external system
+        - Other
+    validations:
+      required: false
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact area
+      multiple: true
+      options:
+        - Patient flow
+        - Doctor workflow
+        - Clinic operations
+        - AI assistance
+        - Security / privacy
+        - Compliance
+        - Analytics / dashboard
+        - Developer experience
+        - Documentation
+    validations:
+      required: false
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks and safety considerations
+      description: Include privacy, medical safety, AI, compliance, and operational risks if applicable.
+    validations:
+      required: false
+  - type: checkboxes
+    id: sensitive-data
+    attributes:
+      label: Sensitive data check
+      options:
+        - label: I have not included patient data, medical information, secrets, or credentials.
+          required: true

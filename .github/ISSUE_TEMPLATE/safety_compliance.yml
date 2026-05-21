@@ -1,0 +1,54 @@
+name: Safety / Compliance concern
+description: Raise a non-security concern about medical safety, privacy, AI behavior, or public claims.
+title: "safety: "
+labels: ["safety", "compliance", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for concerns that can be discussed publicly without exposing patient data, secrets, or vulnerability details.
+        For security vulnerabilities or confidential incidents, do not open a public issue. Follow SECURITY.md.
+  - type: dropdown
+    id: concern-type
+    attributes:
+      label: Concern type
+      multiple: true
+      options:
+        - Medical / clinical safety
+        - Privacy / personal information
+        - AI output / prompt / model behavior
+        - Consent management
+        - Medical advertising / public claims
+        - Audit log / traceability
+        - Regulatory / compliance
+        - Operational risk
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: concern
+    attributes:
+      label: Concern
+      description: Describe the concern without patient data, secrets, or confidential details.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Potential impact
+      description: Who or what could be affected?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested mitigation
+    validations:
+      required: false
+  - type: checkboxes
+    id: sensitive-data
+    attributes:
+      label: Sensitive data check
+      options:
+        - label: I have not included patient data, medical information, secrets, credentials, or vulnerability details.
+          required: true

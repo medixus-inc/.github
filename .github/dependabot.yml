@@ -1,0 +1,51 @@
+# Dependabot configuration for the medixus-inc/.github repository.
+#
+# このファイルは .github リポジトリ自身の依存関係を更新するためのものです。
+# 各プロダクトリポジトリには、それぞれ独自の .github/dependabot.yml を配置してください。
+# 推奨される設定例は workflow-templates/ 配下のテンプレートと、各プロダクトリポの README を参照してください。
+#
+# 公式仕様: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  # ---------------------------------------------------------------------------
+  # GitHub Actions used in workflow-templates and any future workflows in this repo
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+      - github-actions
+    commit-message:
+      prefix: "chore(deps,actions)"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  # ---------------------------------------------------------------------------
+  # Future-proof: if this repo grows to include scripts with npm dependencies
+  # ---------------------------------------------------------------------------
+  # - package-ecosystem: npm
+  #   directory: /scripts
+  #   schedule:
+  #     interval: weekly
+  #     day: monday
+  #     time: "09:00"
+  #     timezone: Asia/Tokyo
+  #   open-pull-requests-limit: 5
+  #   labels:
+  #     - dependencies
+  #     - npm
+  #   commit-message:
+  #     prefix: "chore(deps)"
+
+# Note:
+# - 自動マージは有効化しません。すべての依存更新はレビューを経てマージします。
+# - メジャー更新は破壊的変更を含む可能性があるため、内容を確認の上マージしてください。

@@ -1,0 +1,63 @@
+# CODEOWNERS — medixus-inc / .github
+#
+# このファイルは GOVERNANCE.md のロール定義と連動します。
+# 該当ファイル/ディレクトリが変更される Pull Request に、対応するチームが
+# レビュアーとして自動アサインされます。
+#
+# 現在の GitHub Organization `medixus-inc` のチーム構成:
+#   - @medixus-inc/admin      Organization 管理、公開文言、医療安全・法務判断の最終責任
+#   - @medixus-inc/engineers  開発者、通常の実装・ドキュメント・レビュー担当
+#   - @medixus-inc/infra      CI/CD、Dependabot、セキュリティ設定、インフラ担当
+#
+# 将来的に security / medical-safety / compliance などの専任チームを作成したら、
+# admin に集約している医療安全・法務・プライバシー系の owner を分割してください。
+#
+# 構文: https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# ----------------------------------------------------------------------------
+# Default owner — Organization 全体のデフォルトファイル群
+# ----------------------------------------------------------------------------
+*                                       @medixus-inc/engineers @medixus-inc/admin
+
+# ----------------------------------------------------------------------------
+# Ownership rules themselves
+# CODEOWNERS の変更は権限設計に直結するため admin / infra のレビュー対象
+# ----------------------------------------------------------------------------
+/CODEOWNERS                             @medixus-inc/admin @medixus-inc/infra
+
+# ----------------------------------------------------------------------------
+# Security policy / vulnerability process
+# ----------------------------------------------------------------------------
+/SECURITY.md                            @medixus-inc/infra @medixus-inc/admin
+/.github/ISSUE_TEMPLATE/safety_compliance.yml @medixus-inc/admin
+
+# ----------------------------------------------------------------------------
+# Governance / classification / release gates
+# Organization 全体の意思決定に関わるため admin を中心にレビュー
+# ----------------------------------------------------------------------------
+/GOVERNANCE.md                          @medixus-inc/admin
+/docs/REPOSITORY_CLASSIFICATION.md      @medixus-inc/admin @medixus-inc/infra
+/docs/RELEASE_GATES.md                  @medixus-inc/admin @medixus-inc/infra @medixus-inc/engineers
+
+# ----------------------------------------------------------------------------
+# Medical / AI policy and public brand
+# 現時点では専任チームがないため admin を責任 owner とし、必要に応じて engineers / infra を加える
+# ----------------------------------------------------------------------------
+/docs/MEDICAL_DATA_AND_AI_POLICY.md     @medixus-inc/admin @medixus-inc/engineers @medixus-inc/infra
+/docs/BRAND_AND_PUBLIC_COMMUNICATION.md @medixus-inc/admin
+/profile/                               @medixus-inc/admin
+
+# ----------------------------------------------------------------------------
+# Workflow templates / CI defaults
+# Org 配下の全リポに影響するため infra / engineers のレビュー対象
+# ----------------------------------------------------------------------------
+/workflow-templates/                    @medixus-inc/infra @medixus-inc/engineers
+/.github/dependabot.yml                 @medixus-inc/infra @medixus-inc/admin
+/.github/FUNDING.yml                    @medixus-inc/admin
+
+# ----------------------------------------------------------------------------
+# Labels / repository setup
+# ----------------------------------------------------------------------------
+/docs/REPOSITORY_LABELS.md              @medixus-inc/admin @medixus-inc/engineers
+/docs/NEW_REPOSITORY_CHECKLIST.md       @medixus-inc/admin @medixus-inc/infra @medixus-inc/engineers
+/scripts/                               @medixus-inc/infra @medixus-inc/admin

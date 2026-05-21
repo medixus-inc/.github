@@ -1,0 +1,8 @@
+# GitHub Sponsors configuration.
+#
+# 現時点で Medixus は Sponsor 募集を行っていません。
+# このファイルは将来の有効化に備えたプレースホルダーです。
+# 仕様: https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository
+
+# github: [medixus-inc]
+# custom: ["https://medixus.co.jp"]

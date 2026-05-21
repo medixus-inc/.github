@@ -1,0 +1,12 @@
+{
+  "name": "Medixus Python CI",
+  "description": "Install dependencies, lint with ruff when available, and test with pytest when available.",
+  "iconName": "octicon beaker",
+  "categories": [
+    "Python"
+  ],
+  "filePatterns": [
+    "pyproject.toml$",
+    "requirements.txt$"
+  ]
+}
